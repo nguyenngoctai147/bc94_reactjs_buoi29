@@ -27,9 +27,18 @@ export default function Cart() {
     return result;
   };
 
+  const renderCalcSumPrice = () => {
+    const sum = listCart.reduce((acc, item) => acc + item.gia, 0);
+    return (
+      <tr>
+        <td>{sum}</td>
+      </tr>
+    );
+  };
+
   return (
-    <div style={{ overflowX: "auto" }}>
-      <table width="100%">
+    <div className="displayerBoxes txt-center" style={{ overflowX: "auto" }}>
+      <table className="Displaytable w3ls-table" width="100%">
         <thead>
           <tr>
             <th>Số ghế</th>
@@ -51,6 +60,14 @@ export default function Cart() {
           </tr> */}
           {renderListCart()}
         </tbody>
+      </table>
+      <table className="Displaytable w3ls-table" width="100%">
+        <thead>
+          <tr>
+            <th>Thành tiền</th>
+          </tr>
+        </thead>
+        <tbody>{renderCalcSumPrice()}</tbody>
       </table>
     </div>
   );
